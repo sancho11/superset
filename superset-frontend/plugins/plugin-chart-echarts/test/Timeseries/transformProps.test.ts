@@ -679,6 +679,21 @@ describe('Does transformProps transform series correctly', () => {
     });
   });
 
+  test('should apply label_position and overflow correctly', () => {
+    const chartProps = createTestChartProps({
+      formData: { ...formData, label_position: 'inside' },
+      queriesData,
+    });
+
+    const transformedSeries = transformProps(chartProps).echartOptions
+      .series as any[];
+
+    transformedSeries.forEach(series => {
+      expect(series.label.position).toBe('inside');
+      expect(series.label.overflow).toBe('truncate');
+    });
+  });
+
   test('should not show labels when showValue is false', () => {
     const chartProps = createTestChartProps({
       formData: { ...formData, showValue: false },

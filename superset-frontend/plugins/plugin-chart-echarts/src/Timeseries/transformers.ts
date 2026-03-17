@@ -211,6 +211,7 @@ export function transformSeries(
     stackIdSuffix?: string;
     yAxisIndex?: number;
     showValue?: boolean;
+    labelPosition?: 'top' | 'bottom' | 'left' | 'right' | 'inside';
     onlyTotal?: boolean;
     legendState?: LegendState;
     formatter?: ValueFormatter;
@@ -244,6 +245,7 @@ export function transformSeries(
     stackIdSuffix,
     yAxisIndex = 0,
     showValue,
+    labelPosition,
     onlyTotal,
     formatter,
     legendState,
@@ -410,9 +412,19 @@ export function transformSeries(
     symbolSize: markerSize,
     label: {
       show: !!showValue,
-      position: isHorizontal ? 'right' : 'top',
-      color: theme?.colorText,
-      textBorderWidth: 0,
+      position: labelPosition || (isHorizontal ? 'inside' : 'top'),
+      overflow: 'truncate',
+      ...(labelPosition === 'inside' ||
+      ((!labelPosition || labelPosition === undefined) && isHorizontal)
+        ? {
+            color: '#FFFFFF',
+            textBorderColor: 'transparent',
+            textBorderWidth: 1,
+          }
+        : {
+            color: theme?.colorText,
+            textBorderWidth: 0,
+          }),
       formatter: (params: any) => {
         // don't show confidence band value labels, as they're already visible on the tooltip
         if (
